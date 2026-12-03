@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2027 冬日雪國與富士山親子自駕手札</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Serif TC & Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        serif: ['"Noto Serif TC"', 'serif'],
+                    },
+                    colors: {
+                        paper: '#FAF8F5',
+                        ink: '#2C3E50',
+                        terracotta: '#C85A32',
+                        pine: '#2E5A44',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF8F5;
+            color: #2C3E50;
+            -webkit-font-smoothing: antialiased;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* 列印樣式最佳化 */
+        @media print {
+            body {
+                background-color: #FFFFFF !important;
+                color: #000000 !important;
+                font-size: 12pt;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-block {
+                display: block !important;
+            }
+            .print-card {
+                box-shadow: none !important;
+                border: 1px solid #CBD5E1 !important;
+                break-inside: avoid;
+                margin-bottom: 1.25rem !important;
+                background-color: #FFFFFF !important;
+            }
+            header {
+                border-bottom: 2px solid #2C3E50 !important;
+                padding-bottom: 1rem !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#C85A32]/20 selection:text-[#2C3E50]">
+
+    <!-- Toast 通知容器 (取代 alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+
+    <!-- 自訂確認視窗 (取代 confirm) -->
+    <div id="confirm-modal" class="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-stone-200">
+            <h3 id="confirm-title" class="font-serif text-lg font-bold text-[#2C3E50] mb-2">確認操作</h3>
+            <p id="confirm-message" class="text-sm text-stone-600 mb-6 leading-relaxed">確定要執行此操作嗎？</p>
+            <div class="flex justify-end gap-2.5">
+                <button id="confirm-cancel" class="px-4 py-2 rounded-xl text-sm font-medium text-stone-600 hover:bg-stone-100 transition">取消</button>
+                <button id="confirm-ok" class="px-4 py-2 rounded-xl text-sm font-medium bg-[#C85A32] text-white hover:bg-[#b04b27] transition shadow-xs">確定重置</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 頂部標題與導覽區 -->
+    <header class="bg-white border-b border-stone-200/90 pt-5 pb-4 px-4 sm:px-6 lg:px-8 shadow-2xs">
+        <div class="max-w-5xl mx-auto">
+            <!-- 頂部功能列 -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 no-print">
+                <div class="flex items-center gap-2 text-[#2E5A44]">
+                    <i data-lucide="snowflake" class="w-4 h-4"></i>
+                    <span class="text-xs font-bold tracking-widest uppercase">WINTER JAPAN FAMILY ROAD TRIP 2027</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="printBooklet()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#2E5A44] hover:bg-[#234735] text-white shadow-2xs transition">
+                        <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                        列印 / 匯出隨身手冊
+                    </button>
+                    <button onclick="confirmResetState()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-stone-100 hover:bg-stone-200 text-stone-600 transition">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                        重置勾選狀態
+                    </button>
+                </div>
+            </div>
+
+            <!-- 雜誌手札風主標題卡 -->
+            <div class="bg-gradient-to-br from-[#FAF8F5] via-white to-[#F3EFEA] rounded-2xl p-5 sm:p-7 border border-stone-200/80 relative overflow-hidden">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#C85A32]/10 text-[#C85A32] mb-3">
+                            <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+                            親子滑雪・雪地自駕・溫泉巡禮
+                        </div>
+                        <h1 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-[#2C3E50] tracking-tight leading-snug">
+                            2027 冬日雪國與富士山親子自駕手札
+                        </h1>
+                        <p class="text-sm sm:text-base text-stone-600 mt-2 font-medium">
+                            1月16日 – 1月25日（10天9夜）｜仙台・藏王・日光・河口湖・箱根・東京迪士尼
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 text-xs text-stone-500 bg-white/90 px-3.5 py-2.5 rounded-xl border border-stone-200/70 shrink-0">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-[#2E5A44]"></span>
+                            <span>去程 JX802 桃園→成田</span>
+                        </div>
+                        <span class="text-stone-300">|</span>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-[#C85A32]"></span>
+                            <span>回程 成田→高雄</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 個主要分頁切換 (Tab Navigation) -->
+            <nav class="flex gap-2 mt-5 overflow-x-auto no-scrollbar no-print" aria-label="主要功能分頁">
+                <button onclick="switchTab('timeline')" id="tab-timeline" class="nav-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition whitespace-nowrap bg-[#2C3E50] text-white shadow-xs">
+                    <i data-lucide="calendar-days" class="w-4 h-4"></i>
+                    每日時間軸
+                </button>
+                <button onclick="switchTab('stays')" id="tab-stays" class="nav-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition whitespace-nowrap bg-stone-100/80 text-stone-600 hover:bg-stone-200/70">
+                    <i data-lucide="map-pinned" class="w-4 h-4"></i>
+                    住宿與交通總覽（含地圖）
+                </button>
+                <button onclick="switchTab('packing')" id="tab-packing" class="nav-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition whitespace-nowrap bg-stone-100/80 text-stone-600 hover:bg-stone-200/70">
+                    <i data-lucide="luggage" class="w-4 h-4"></i>
+                    冬季雪地＆親子行李清單
+                    <span id="packing-progress-pill" class="px-2 py-0.5 text-xs rounded-full bg-white text-[#2E5A44] font-bold">0%</span>
+                </button>
+                <button onclick="switchTab('notes')" id="tab-notes" class="nav-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition whitespace-nowrap bg-stone-100/80 text-stone-600 hover:bg-stone-200/70">
+                    <i data-lucide="notebook-pen" class="w-4 h-4"></i>
+                    旅途隨筆＆備忘
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 主內容區 -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- ==================== 分頁一：每日時間軸 ==================== -->
+        <section id="section-timeline" class="tab-section space-y-6">
+            <!-- 頂部日期快速篩選膠囊列 -->
+            <div class="bg-white p-3 rounded-2xl border border-stone-200/80 shadow-2xs no-print">
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar" id="day-filter-bar">
+                    <button onclick="filterDays('all')" data-filter="all" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-semibold transition whitespace-nowrap bg-[#C85A32] text-white shadow-2xs">
+                        全部 10 天行程
+                    </button>
+                    <button onclick="filterDays('sendai')" data-filter="sendai" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-medium transition whitespace-nowrap bg-stone-100 text-stone-600 hover:bg-stone-200">
+                        1/16 啟程仙台
+                    </button>
+                    <button onclick="filterDays('zao')" data-filter="zao" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-medium transition whitespace-nowrap bg-stone-100 text-stone-600 hover:bg-stone-200">
+                        1/17-18 藏王滑雪
+                    </button>
+                    <button onclick="filterDays('nikko')" data-filter="nikko" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-medium transition whitespace-nowrap bg-stone-100 text-stone-600 hover:bg-stone-200">
+                        1/19-20 日光自駕
+                    </button>
+                    <button onclick="filterDays('fuji')" data-filter="fuji" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-medium transition whitespace-nowrap bg-stone-100 text-stone-600 hover:bg-stone-200">
+                        1/21-22 河口湖與箱根
+                    </button>
+                    <button onclick="filterDays('disney')" data-filter="disney" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-medium transition whitespace-nowrap bg-stone-100 text-stone-600 hover:bg-stone-200">
+                        1/23-25 迪士尼與返程
+                    </button>
+                </div>
+            </div>
+
+            <!-- 每日時間軸卡片列表容器 -->
+            <div id="timeline-cards-container" class="space-y-6">
+                <!-- 由 JS 動態渲染 -->
+            </div>
+        </section>
+
+        <!-- ==================== 分頁二：住宿與交通總覽（含地圖） ==================== -->
+        <section id="section-stays" class="tab-section hidden space-y-8">
+            
+            <!-- 1. 航班與台灣端接駁總表 -->
+            <div>
+                <div class="flex items-center gap-2 mb-4">
+                    <div class="w-8 h-8 rounded-xl bg-[#2C3E50] text-white flex items-center justify-center">
+                        <i data-lucide="plane" class="w-4 h-4"></i>
+                    </div>
+                    <h2 class="font-serif text-xl font-bold text-[#2C3E50]">航班與高鐵接駁總表</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- 去程卡片 -->
+                    <div class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-2xs print-card">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#2E5A44]/10 text-[#2E5A44]">去程・1月16日（六）</span>
+                            <span class="text-xs font-bold text-[#C85A32]">星宇航空 JX802</span>
+                        </div>
+                        <div class="space-y-3 text-sm">
+                            <div class="p-3 rounded-xl bg-[#FAF8F5] border border-stone-200/60">
+                                <div class="text-xs text-stone-500 mb-1">台灣端高鐵與接駁</div>
+                                <div class="font-semibold text-[#2C3E50]">06:03 高鐵出發 → 07:26 抵達桃園高鐵站</div>
+                                <div class="text-xs text-stone-600 mt-0.5">轉乘機場接駁車（約 30 分鐘）前往桃園機場</div>
+                            </div>
+                            <div class="flex items-center justify-between px-2 py-1">
+                                <div>
+                                    <div class="text-lg font-bold text-[#2C3E50]">10:10</div>
+                                    <div class="text-xs text-stone-500">桃園機場 (TPE)</div>
+                                </div>
+                                <div class="flex flex-col items-center px-3">
+                                    <span class="text-[11px] text-stone-400">直飛東京</span>
+                                    <div class="w-20 h-[1px] bg-stone-300 my-1 relative">
+                                        <i data-lucide="plane" class="w-3.5 h-3.5 text-[#C85A32] absolute -top-1.5 left-1/2 -translate-x-1/2 bg-white px-0.5"></i>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-lg font-bold text-[#2C3E50]">14:20</div>
+                                    <div class="text-xs text-stone-500">東京成田機場 (NRT)</div>
+                                </div>
+                            </div>
+                            <div class="text-xs text-stone-600 pt-2 border-t border-stone-100 flex items-center gap-1.5">
+                                <i data-lucide="train" class="w-3.5 h-3.5 text-[#2E5A44]"></i>
+                                <span>入境後轉乘新幹線前往仙台</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 回程卡片 -->
+                    <div class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-2xs print-card">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#C85A32]/10 text-[#C85A32]">回程・1月25日（一）</span>
+                            <span class="text-xs font-bold text-[#2C3E50]">返台班機</span>
+                        </div>
+                        <div class="space-y-3 text-sm">
+                            <div class="p-3 rounded-xl bg-[#FAF8F5] border border-stone-200/60">
+                                <div class="text-xs text-stone-500 mb-1">東京灣前往機場</div>
+                                <div class="font-semibold text-[#2C3E50]">早上從東京灣喜來登搭車前往成田機場</div>
+                                <div class="text-xs text-stone-600 mt-0.5">建議預留充足時間辦理退稅與機場採買</div>
+                            </div>
+                            <div class="flex items-center justify-between px-2 py-1">
+                                <div>
+                                    <div class="text-lg font-bold text-[#2C3E50]">13:20</div>
+                                    <div class="text-xs text-stone-500">東京成田機場 (NRT)</div>
+                                </div>
+                                <div class="flex flex-col items-center px-3">
+                                    <span class="text-[11px] text-stone-400">直飛高雄</span>
+                                    <div class="w-20 h-[1px] bg-stone-300 my-1 relative">
+                                        <i data-lucide="plane" class="w-3.5 h-3.5 text-[#2C3E50] absolute -top-1.5 left-1/2 -translate-x-1/2 bg-white px-0.5"></i>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-lg font-bold text-[#2C3E50]">16:50</div>
+                                    <div class="text-xs text-stone-500">高雄小港機場 (KHH)</div>
+                                </div>
+                            </div>
+                            <div class="text-xs text-stone-600 pt-2 border-t border-stone-100 flex items-center gap-1.5">
+                                <i data-lucide="car" class="w-3.5 h-3.5 text-[#C85A32]"></i>
+                                <span>晚上於高雄機場叫車 / 預約接送返回台南</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. 自駕租還車關鍵資訊卡 -->
+            <div>
+                <div class="flex items-center gap-2 mb-4">
+                    <div class="w-8 h-8 rounded-xl bg-[#C85A32] text-white flex items-center justify-center">
+                        <i data-lucide="car-front" class="w-4 h-4"></i>
+                    </div>
+                    <h2 class="font-serif text-xl font-bold text-[#2C3E50]">日本雪季自駕租還車資訊（1/19 – 1/23）</h2>
+                </div>
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-stone-200/80 shadow-2xs space-y-5 print-card">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- 取車資訊 -->
+                        <div class="p-4 rounded-xl bg-[#2E5A44]/5 border border-[#2E5A44]/20 flex flex-col justify-between gap-3">
+                            <div>
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-[#2E5A44]">PICK-UP 取車</span>
+                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#2E5A44] text-white">1月19日（二）13:00</span>
+                                </div>
+                                <h3 class="font-bold text-base text-[#2C3E50] mb-1">日光站前租車點</h3>
+                                <p class="text-sm text-stone-700 font-medium">栃木縣日光市松原町11-7</p>
+                            </div>
+                            <div class="flex flex-wrap gap-2 pt-2">
+                                <button onclick="copyText('栃木縣日光市松原町11-7', '已複製取車地址')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-white border border-stone-200 text-[#2C3E50] hover:bg-stone-50 transition">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                    複製地址
+                                </button>
+                                <a href="https://www.google.com/maps/search/?api=1&query=栃木縣日光市松原町11-7" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#2E5A44] text-white hover:bg-[#234735] transition">
+                                    <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                                    開啟 Google Maps
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- 還車資訊 -->
+                        <div class="p-4 rounded-xl bg-[#C85A32]/5 border border-[#C85A32]/20 flex flex-col justify-between gap-3">
+                            <div>
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-[#C85A32]">DROP-OFF 還車</span>
+                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#C85A32] text-white">1月23日（六）13:00 前</span>
+                                </div>
+                                <h3 class="font-bold text-base text-[#2C3E50] mb-1">富士河口湖町船津還車點</h3>
+                                <p class="text-sm text-stone-700 font-medium">山梨縣南都留郡富士河口湖町船津4657</p>
+                            </div>
+                            <div class="flex flex-wrap gap-2 pt-2">
+                                <button onclick="copyText('山梨縣南都留郡富士河口湖町船津4657', '已複製還車地址')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-white border border-stone-200 text-[#2C3E50] hover:bg-stone-50 transition">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                    複製地址
+                                </button>
+                                <a href="https://www.google.com/maps/search/?api=1&query=山梨縣南都留郡富士河口湖町船津4657" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#C85A32] text-white hover:bg-[#b04b27] transition">
+                                    <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                                    開啟 Google Maps
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 雪地自駕提醒 -->
+                    <div class="p-4 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs sm:text-sm text-amber-900 flex items-start gap-3">
+                        <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+                        <div class="space-y-1">
+                            <div class="font-bold">冬季自駕取車必備檢查清單：</div>
+                            <p class="leading-relaxed">
+                                1. 務必攜帶<strong>台灣駕照正本 ＋ 監理站核發之日文譯本 ＋ 護照</strong>（三者缺一不可）。<br>
+                                2. 日光中禪寺湖（伊呂波山道）與河口湖山區冬季易有積雪與暗冰，取車時請再次確認車輛已配備<strong>雪胎（スタッドレスタイヤ / Studless Tire）</strong>及<strong>兒童安全座椅</strong>，並確認加滿油還車之指定加油站位置。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. 五間飯店完整清單 -->
+            <div>
+                <div class="flex items-center gap-2 mb-4">
+                    <div class="w-8 h-8 rounded-xl bg-[#2E5A44] text-white flex items-center justify-center">
+                        <i data-lucide="bed-double" class="w-4 h-4"></i>
+                    </div>
+                    <h2 class="font-serif text-xl font-bold text-[#2C3E50]">全程 5 間精選飯店一覽（共 9 晚）</h2>
+                </div>
+                <div id="hotels-grid-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- 由 JS 動態渲染 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 分頁三：冬季雪地＆親子行李清單 ==================== -->
+        <section id="section-packing" class="tab-section hidden space-y-6">
+            <!-- 頂部進度與新增物品列 -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-stone-200/80 shadow-2xs space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <h2 class="font-serif text-xl font-bold text-[#2C3E50]">冬季雪地＆親子行李打包清單</h2>
+                        <p class="text-xs sm:text-sm text-stone-500 mt-0.5">針對藏王滑雪、雪季自駕、溫泉旅館與迪士尼量身整理，勾選進度自動儲存。</p>
+                    </div>
+                    <div class="text-right">
+                        <span id="packing-count-text" class="text-sm font-bold text-[#2E5A44]">0 / 0 項已完成</span>
+                        <span id="packing-percent-text" class="ml-2 px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#2E5A44]/10 text-[#2E5A44]">0%</span>
+                    </div>
+                </div>
+
+                <!-- 進度條 -->
+                <div class="w-full h-3 bg-stone-100 rounded-full overflow-hidden">
+                    <div id="packing-progress-bar" class="h-full bg-gradient-to-r from-[#2E5A44] to-[#C85A32] transition-all duration-300 rounded-full" style="width: 0%"></div>
+                </div>
+
+                <!-- 新增自訂物品表單 -->
+                <form onsubmit="handleAddPackingItem(event)" class="flex flex-col sm:flex-row gap-2 pt-2 border-t border-stone-100 no-print">
+                    <select id="new-item-category" class="px-3 py-2.5 rounded-xl text-sm bg-[#FAF8F5] border border-stone-200 text-[#2C3E50] focus:outline-none focus:border-[#2C3E50]">
+                        <option value="docs">1. 證件與自駕必備</option>
+                        <option value="snow">2. 雪場與極寒保暖衣物</option>
+                        <option value="kids">3. 親子與兒童專屬</option>
+                        <option value="tech">4. 3C 電子與車用配件</option>
+                        <option value="meds">5. 常備藥品與個人護理</option>
+                        <option value="bag">6. 隨身與購物收納</option>
+                    </select>
+                    <input type="text" id="new-item-name" placeholder="輸入想補充攜帶的行李物品（例如：兒童雪鏡、暖暖包...）" class="flex-1 px-3.5 py-2.5 rounded-xl text-sm bg-[#FAF8F5] border border-stone-200 text-[#2C3E50] focus:outline-none focus:border-[#2C3E50]" required>
+                    <button type="submit" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold bg-[#2C3E50] hover:bg-[#1e2b37] text-white transition shrink-0">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        新增物品
+                    </button>
+                </form>
+            </div>
+
+            <!-- 6 大分類行李清單卡片 -->
+            <div id="packing-categories-container" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- 由 JS 動態渲染 -->
+            </div>
+        </section>
+
+        <!-- ==================== 分頁四：旅途隨筆＆備忘 ==================== -->
+        <section id="section-notes" class="tab-section hidden space-y-6">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-stone-200/80 shadow-2xs">
+                <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+                    <div>
+                        <h2 class="font-serif text-xl font-bold text-[#2C3E50]">旅途隨筆＆行前重要備忘錄</h2>
+                        <p class="text-xs sm:text-sm text-stone-500 mt-0.5">所有內容會即時自動儲存在您的瀏覽器中，隨時記錄靈感、待辦與緊急聯絡資訊。</p>
+                    </div>
+                    <span id="notes-save-status" class="inline-flex items-center gap-1.5 text-xs font-medium text-[#2E5A44] bg-[#2E5A44]/10 px-3 py-1 rounded-full">
+                        <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                        已自動儲存
+                    </span>
+                </div>
+
+                <!-- 緊急聯絡與重要電話小卡 -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+                    <div class="p-3.5 rounded-xl bg-[#C85A32]/5 border border-[#C85A32]/20">
+                        <div class="text-xs font-bold text-[#C85A32] mb-1">日光旅籠（1/19-20 住宿）</div>
+                        <div class="text-sm font-bold text-[#2C3E50] flex items-center justify-between">
+                            <span>+81-288-55-0753</span>
+                            <button onclick="copyText('+81-288-55-0753', '已複製日光旅籠電話')" class="text-xs text-stone-500 hover:text-[#2C3E50] underline">複製</button>
+                        </div>
+                        <div class="text-[11px] text-stone-500 mt-1">晚餐已改 19:00，延誤請提前致電</div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-[#2C3E50]/5 border border-[#2C3E50]/15">
+                        <div class="text-xs font-bold text-[#2C3E50] mb-1">日本緊急報案與救護</div>
+                        <div class="text-sm font-bold text-[#2C3E50]">警察 110 ｜ 救護/火警 119</div>
+                        <div class="text-[11px] text-stone-500 mt-1">自駕若發生擦撞請務必先報警並聯繫租車公司</div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-[#2E5A44]/5 border border-[#2E5A44]/20">
+                        <div class="text-xs font-bold text-[#2E5A44] mb-1">台北駐日經濟文化代表處</div>
+                        <div class="text-sm font-bold text-[#2C3E50]">+81-3-3280-7811</div>
+                        <div class="text-[11px] text-stone-500 mt-1">急難救助專線：+81-80-1009-7179</div>
+                    </div>
+                </div>
+
+                <!-- 三大筆記區塊 -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                    <!-- 筆記 1：行前待辦確認事項 -->
+                    <div class="flex flex-col bg-[#FAF8F5] rounded-2xl p-4 border border-stone-200/80">
+                        <div class="flex items-center gap-2 font-bold text-sm text-[#C85A32] mb-2.5">
+                            <i data-lucide="list-checks" class="w-4 h-4"></i>
+                            行前待辦確認事項
+                        </div>
+                        <textarea id="note-todo" rows="10" oninput="saveGlobalNotes()" class="w-full flex-1 bg-white rounded-xl p-3.5 text-sm text-[#2C3E50] border border-stone-200/80 focus:outline-none focus:border-[#C85A32] leading-relaxed resize-none" placeholder="輸入行前待辦事項..."></textarea>
+                    </div>
+
+                    <!-- 筆記 2：必買伴手禮與購物清單 -->
+                    <div class="flex flex-col bg-[#FAF8F5] rounded-2xl p-4 border border-stone-200/80">
+                        <div class="flex items-center gap-2 font-bold text-sm text-[#2E5A44] mb-2.5">
+                            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                            必買伴手禮與購物清單
+                        </div>
+                        <textarea id="note-shopping" rows="10" oninput="saveGlobalNotes()" class="w-full flex-1 bg-white rounded-xl p-3.5 text-sm text-[#2C3E50] border border-stone-200/80 focus:outline-none focus:border-[#2E5A44] leading-relaxed resize-none" placeholder="輸入各地想買的伴手禮..."></textarea>
+                    </div>
+
+                    <!-- 筆記 3：自由遊記隨筆 -->
+                    <div class="flex flex-col bg-[#FAF8F5] rounded-2xl p-4 border border-stone-200/80">
+                        <div class="flex items-center gap-2 font-bold text-sm text-[#2C3E50] mb-2.5">
+                            <i data-lucide="feather" class="w-4 h-4"></i>
+                            自由遊記隨筆與心情紀錄
+                        </div>
+                        <textarea id="note-journal" rows="10" oninput="saveGlobalNotes()" class="w-full flex-1 bg-white rounded-xl p-3.5 text-sm text-[#2C3E50] border border-stone-200/80 focus:outline-none focus:border-[#2C3E50] leading-relaxed resize-none" placeholder="記錄旅途中的感動瞬間、小孩第一次滑雪的趣事..."></textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="bg-white border-t border-stone-200/80 py-5 px-4 text-center text-xs text-stone-400 no-print">
+        2027 冬日雪國與富士山親子自駕手札 ・ 祝旅途平安順心、滿載美好回憶
+    </footer>
+
+    <script>
+        // ==================== 1. 完整行程與住宿資料定義 ====================
+        const STORAGE_KEYS = {
+            DAY_NOTES: 'jp2027_day_notes_v1',
+            PACKING_LIST: 'jp2027_packing_list_v1',
+            GLOBAL_NOTES: 'jp2027_global_notes_v1'
+        };
+
+        const ITINERARY_DAYS = [
+            {
+                id: 'day1',
+                date: '1月16日（六）',
+                dayNum: 'DAY 1',
+                region: 'sendai',
+                regionLabel: '啟程・仙台',
+                title: '啟程飛往東京・新幹線直奔仙台',
+                slots: [
+                    {
+                        period: '早上',
+                        icon: 'plane-takeoff',
+                        badgeClass: 'bg-sky-50 text-sky-700 border-sky-200',
+                        title: '高鐵轉乘桃園機場・搭乘星宇航空 JX802',
+                        desc: '06:03 搭乘高鐵出發，07:26 抵達桃園高鐵站，轉乘接駁車（約 30 分鐘）前往桃園機場。搭乘星宇航空 JX802（10:10 桃園起飛 → 14:20 抵達東京成田機場）。'
+                    },
+                    {
+                        period: '下午',
+                        icon: 'train',
+                        badgeClass: 'bg-emerald-50 text-[#2E5A44] border-emerald-200',
+                        title: '東京成田入境・轉乘新幹線前往仙台',
+                        desc: '於成田機場辦理入境手續與領取行李，兌換/購買車票搭乘成田特快（N\'EX）或京成電鐵至東京/上野站，轉乘東北新幹線直奔仙台。'
+                    },
+                    {
+                        period: '晚上',
+                        icon: 'moon',
+                        badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+                        title: '抵達仙台飯店入住・享用免費夜鳴拉麵',
+                        desc: '辦理入住手續，晚上可於仙台市區品嚐牛舌料理，21:30–23:00 飯店提供免費宵夜醬油拉麵。'
+                    }
+                ],
+                hotel: {
+                    name: 'Onyado Nono Sendai（御宿野乃 仙台）',
+                    address: '2 Chome-2-5 Honcho, Aoba Ward, Sendai, Miyagi 980-0014 日本',
+                    url: 'https://dormy-hotels.com/dormyinn/hotels/nono_sendai/'
+                },
+                meals: '含早餐（未訂晚餐）',
+                mealType: 'breakfast',
+                remark: '免費宵夜拉麵（夜鳴そば）：晚上 21:30 – 23:00 供應。全館榻榻米地板，入館需脫鞋。'
+            },
+            {
+                id: 'day2',
+                date: '1月17日（日）',
+                dayNum: 'DAY 2',
+                region: 'zao',
+                regionLabel: '藏王滑雪',
+                title: '前往藏王溫泉・初探樹冰與雪場',
+                slots: [
+                    {
+                        period: '早上',
+                        icon: 'bus',
+                        badgeClass: 'bg-sky-50 text-sky-700 border-sky-200',
+                        title: '從仙台移動前往藏王溫泉旅館',
+                        desc: '飯店享用豐盛海鮮丼早餐後退房，從仙台出發（可搭高速巴士或 JR 仙山線至山形站轉乘巴士）前往藏王溫泉旅館寄放行李。'
+                    },
+                    {
+                        period: '下午',
+                        icon: 'snowflake',
+                        badgeClass: 'bg-emerald-50 text-[#2E5A44] border-emerald-200',
+                        title: '帶小孩前往藏王溫泉滑雪場體驗滑雪',
+                        desc: '租借雪具與護具，帶孩子在藏王雪場安全區域初體驗滑雪與玩雪樂趣。'
+                    },
+                    {
+                        period: '晚上',
+                        icon: 'sparkles',
+                        badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
+                        title: '評估是否前往銀山溫泉夜遊',
+                        desc: '視當日天氣與孩子體力決定是否前往銀山溫泉夜遊（貼心提醒：藏王至銀山車程單程約 1.5 小時，冬季雪地夜間交通與接駁時間較緊湊，若太累建議留在藏王享受百年硫磺名湯）。',
+                        spots: [
+                            { name: '銀山溫泉（備選）', query: '銀山溫泉 山形縣' }
+                        ]
+                    }
+                ],
+                hotel: {
+                    name: '藏王高見屋（Zao Onsen Takamiya）',
+                    address: '山形縣山形市藏王溫泉942',
+                    url: ''
+                },
+                meals: '已訂早晚餐',
+                mealType: 'both',
+                remark: '藏王高見屋為擁有三百年歷史的傳統木造溫泉旅館，請留意保暖與室內階梯安全。'
+            },
+            {
+                id: 'day3',
+                date: '1月18日（一）',
+                dayNum: 'DAY 3',
+                region: 'zao',
+                regionLabel: '藏王滑雪',
+                title: '藏王溫泉滑雪全日體驗・欣賞樹冰奇景',
+                slots: [
+                    {
+                        period: '早上',
+                        icon: 'sun',
+                        badgeClass: 'bg-sky-50 text-sky-700 border-sky-200',
+                        title: '早餐後帶小孩繼續滑雪練習',
+                        desc: '在飯店享用日式早餐後，前往雪場進行上午場滑雪課程或親子雪地活動。'
+                    },
+                    {
+                        period: '下午',
+                        icon: 'mountain-snow',
+                        badgeClass: 'bg-emerald-50 text-[#2E5A44] border-emerald-200',
+                        title: '午後滑雪時光＆藏王纜車賞樹冰',
+                        desc: '下午繼續滑雪，並推薦搭乘「藏王纜車（Zao Ropeway）」登上山頂，近距離欣賞世界級冬季奇景「藏王樹冰（Snow Monsters）」。',
+                        spots: [
+                            { name: '藏王纜車 山麓站', query: '藏王纜車 山麓站' }
+                        ]
+                    },
+                    {
+                        period: '晚上',
+                        icon: 'utensils',
+                        badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+                        title: '旅館硫磺泉泡湯與會席晚餐',
+                        desc: '滑完雪回到藏王高見屋泡湯放鬆肌肉，享用山形和牛與當地旬味會席晚餐。'
+                    }
+                ],
+                hotel: {
+                    name: '藏王高見屋（Zao Onsen Takamiya）',
+                    address: '山形縣山形市藏王溫泉942',
+                    url: ''
+                },
+                meals: '已訂早晚餐',
+                mealType: 'both',
+                remark: '搭乘藏王纜車山頂氣溫極低（常達 -10°C 以下），務必為孩子戴好毛帽、面罩與防風手套。'
+            },
+            {
+                id: 'day4',
+                date: '1月19日（二）',
+                dayNum: 'DAY 4',
+                region: 'nikko',
+                regionLabel: '日光自駕',
+                title: '告別藏王・移動至日光展開自駕之旅',
+                slots: [
+                    {
+                        period: '早上',
+                        icon: 'snowflake',
+                        badgeClass: 'bg-sky-50 text-sky-700 border-sky-200',
+                        title: '把握最後上午時光帶小孩在藏王滑雪',
+                        desc: '早餐後退房並寄放行李，把握在藏王的最後上午時光讓孩子再滑一趟雪，隨後搭車下山往日光移動。'
+                    },
+                    {
+                        period: '下午',
+                        icon: 'car',
+                        badgeClass: 'bg-terracotta/10 text-[#C85A32] border-[#C85A32]/30',
+                        title: '13:00 日光站前取車・正式展開自駕',
+                        desc: '準時於 13:00 抵達租車處（栃木縣日光市松原町11-7）辦理取車。確認雪胎、ETC 卡與兒童安全座椅後，自駕經伊呂波山道前往中禪寺湖畔。',
+                        spots: [
+                            { name: '日光站前租車點', query: '栃木縣日光市松原町11-7' }
+                        ]
+                    },
+                    {
+                        period: '晚上',
+                        icon: 'moon',
+                        badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+                        title: '入住中禪寺湖畔・19:00 享用晚餐',
+                        desc: '抵達「日光旅籠」辦理入住，享受中禪寺湖畔溫泉與 19:00 晚餐。'
+                    }
+                ],
+                hotel: {
+                    name: '日光旅籠（Hatago Nagomi / 日光旅籠なごみ）',
+                    address: '2478-24 Chugushi, Nikko, Tochigi 321-1661 日本',
+                    url: ''
+                },
+                meals: '已訂早晚餐（晚餐 19:00）',
+                mealType: 'both',
+                remark: '重要提醒：晚餐時間已改為 19:00，若雪地行車或轉乘延誤、有任何問題可撥打飯店電話 +81-288-55-0753。'
+            },
+            {
+                id: 'day5',
+                date: '1月20日（三）',
+                dayNum: 'DAY 5',
+                region: 'nikko',
+                regionLabel: '日光自駕',
+                title: '日光世界遺產與自然奇景・親子自駕一日遊（精選路線）',
+                slots: [
+                    {
+                        period: '早上 (09:00-12:00)',
+                        icon: 'landmark',
+                        badgeClass: 'bg-sky-50 text-sky-700 border-sky-200',
+                        title: '日光東照宮 ＆ 神橋世界遺產巡禮',
+                        desc: '自駕下山前往世界遺產「日光東照宮」與「神橋」參拜，欣賞金碧輝煌的陽明門與三猿雕刻（冬季石階易結冰，牽好孩子並留意防滑）。',
+                        spots: [
+                            { name: '日光東照宮', query: '日光東照宮' },
+                            { name: '日光神橋', query: '日光神橋' }
+                        ]
+                    },
+                    {
+                        period: '下午 (12:30-16:30)',
+                        icon: 'waves',
+                        badgeClass: 'bg-emerald-50 text-[#2E5A44] border-emerald-200',
+                        title: '湯波料理午餐 → 華嚴瀑布 → 龍頭瀑布＆戰場之原',
+                        desc: '中午品嚐日光名物「湯波（豆皮）料理」→ 開車前往日本三大名瀑「華嚴瀑布」（搭電梯至觀瀑台看壯觀冰瀑）→ 順遊「龍頭瀑布」與「戰場之原」雪原散步。',
+                        spots: [
+                            { name: '華嚴瀑布', query: '華嚴瀑布 日光' },
+                            { name: '龍頭瀑布', query: '龍頭瀑布 日光' },
+                            { name: '戰場之原', query: '戰場之原 日光' }
+                        ]
+                    },
+                    {
+                        period: '晚上 (17:30)',
+                        icon: 'utensils',
+                        badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+                        title: '返回日光旅籠泡湯休息・享用晚餐',
+                        desc: '趁天黑前自駕返回中禪寺湖畔飯店，享受露天溫泉與豐盛晚餐。'
+                    }
+                ],
+                hotel: {
+                    name: '日光旅籠（Hatago Nagomi / 日光旅籠なごみ）',
+                    address: '2478-24 Chugushi, Nikko, Tochigi 321-1661 日本',
+                    url: ''
+                },
+                meals: '已訂早晚餐',
+                mealType: 'both',
+                remark: '日光山區冬季約 16:30 後氣溫驟降且路面易結冰，建議 17:00 前回到中禪寺湖飯店。'
+            },
+            {
+                id: 'day6',
+                date: '1月21日（四）',
+                dayNum: 'DAY 6',
+                region: 'fuji',
+                regionLabel: '河口湖自駕',
+                title: '日光移動至河口湖・富士五湖親子自駕一日遊（精選路線）',
+                slots: [
+                    {
+                        period: '早上 (08:30-12:00)',
+                        icon: 'navigation',
+                        badgeClass: 'bg-sky-50 text-sky-700 border-sky-200',
+                        title: '日光退房・自駕南下前往富士山河口湖',
+                        desc: '早餐後退房出發，經東北自動車道、圈央道與中央自動車道前往河口湖（車程約 3.5～4 小時，建議途中於高速公路 SA 休息站如「談合坂 SA」用餐與讓孩子活動）。'
+                    },
+                    {
+                        period: '下午 (13:00-17:00)',
+                        icon: 'camera',
+                        badgeClass: 'bg-emerald-50 text-[#2E5A44] border-emerald-200',
+                        title: '大石公園 → 富士山全景纜車 → 新倉山淺間公園',
+                        desc: '抵達河口湖後走訪「大石公園」（拍攝富士山全景與品嚐冰淇淋）→ 搭乘「河口湖富士山全景纜車（天上山公園）」→ 視時間順遊「新倉山淺間公園」遠眺五重塔與富士山。',
+                        spots: [
+                            { name: '大石公園', query: '大石公園 河口湖' },
+                            { name: '河口湖富士山全景纜車', query: '河口湖富士山全景纜車' },
+                            { name: '新倉山淺間公園', query: '新倉山淺間公園' }
+                        ]
+                    },
+                    {
+                        period: '晚上 (17:30)',
+                        icon: 'sparkles',
+                        badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+                        title: '入住富士河口湖 La Vista・景觀溫泉與晚餐',
+                        desc: '辦理入住南法風情溫泉飯店，享受私人貸切風呂與富士山景觀晚餐。'
+                    }
+                ],
+                hotel: {
+                    name: '富士河口湖 La Vista（La Vista Fujikawaguchiko）',
+                    address: '2395 Kawaguchi, Fujikawaguchiko, Minamitsuru District, Yamanashi 401-0304 日本',
+                    url: ''
+                },
+                meals: '已訂早晚餐',
+                mealType: 'both',
+                remark: '長途移動日請駕駛每隔 1.5～2 小時進服務區休息；河口湖冬季清晨最容易看見清晰完整的逆富士！'
+            },
+            {
+                id: 'day7',
+                date: '1月22日（五）',
+                dayNum: 'DAY 7',
+                region: 'fuji',
+                regionLabel: '河口湖・箱根',
+                title: '河口湖 ⇄ 箱根大涌谷・富士山與火山地熱自駕一日遊（精選路線）',
+                slots: [
+                    {
+                        period: '早上 (09:00-12:00)',
+                        icon: 'flame',
+                        badgeClass: 'bg-sky-50 text-sky-700 border-sky-200',
+                        title: '自駕前往箱根大涌谷・看火山噴煙吃黑玉子',
+                        desc: '從河口湖經御殿場自駕前往箱根（車程約 1 小時），直上「大涌谷」欣賞壯闊火山地熱噴煙與富士山景，必吃名物「黑玉子（長壽黑蛋）」。',
+                        spots: [
+                            { name: '大涌谷', query: '大涌谷 箱根' }
+                        ]
+                    },
+                    {
+                        period: '下午 (13:00-16:30)',
+                        icon: 'ship',
+                        badgeClass: 'bg-emerald-50 text-[#2E5A44] border-emerald-200',
+                        title: '蘆之湖（元箱根港 / 箱根神社水上鳥居）＆海賊船',
+                        desc: '前往「蘆之湖（元箱根港 / 箱根神社平和鳥居）」散步拍照，或視時間搭乘孩子最愛的箱根海賊觀光船體驗 → 約 16:00 啟程自駕返回河口湖（約 1 小時）。',
+                        spots: [
+                            { name: '箱根神社 平和鳥居', query: '箱根神社' },
+                            { name: '元箱根港', query: '元箱根港' }
+                        ]
+                    },
+                    {
+                        period: '晚上 (17:30)',
+                        icon: 'utensils',
+                        badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+                        title: '返回富士河口湖 La Vista 享用晚餐與溫泉',
+                        desc: '回到飯店泡湯舒緩身心，享用第二晚的精緻法式/洋食晚餐。'
+                    }
+                ],
+                hotel: {
+                    name: '富士河口湖 La Vista（La Vista Fujikawaguchiko）',
+                    address: '2395 Kawaguchi, Fujikawaguchiko, Minamitsuru District, Yamanashi 401-0304 日本',
+                    url: ''
+                },
+                meals: '已訂早晚餐',
+                mealType: 'both',
+                remark: '大涌谷海拔逾 1,000 公尺且風大，請注意防風保暖；若遇濃霧或強風管制，可彈性改逛御殿場 Outlets。'
+            },
+            {
+                id: 'day8',
+                date: '1月23日（六）',
+                dayNum: 'DAY 8',
+                region: 'disney',
+                regionLabel: '東京迪士尼',
+                title: '河口湖還車・移動至東京灣迪士尼度假區',
+                slots: [
+                    {
+                        period: '早上',
+                        icon: 'shopping-bag',
+                        badgeClass: 'bg-sky-50 text-sky-700 border-sky-200',
+                        title: '飯店悠閒早餐退房・河口湖伴手禮採買',
+                        desc: '在飯店享用早餐並拍下最後的富士山美照，上午可至河口湖畔採買伴手禮（如富士山吐司、桔梗信玄餅）。'
+                    },
+                    {
+                        period: '下午',
+                        icon: 'car-front',
+                        badgeClass: 'bg-terracotta/10 text-[#C85A32] border-[#C85A32]/30',
+                        title: '13:00 前完成還車・搭車前往東京灣喜來登入住',
+                        desc: '務必於 13:00 前加滿油並抵達還車點（山梨縣南都留郡富士河口湖町船津4657）完成還車手續，隨後搭車前往東京舞濱「東京灣喜來登大飯店」辦理入住。',
+                        spots: [
+                            { name: '河口湖町船津4657 還車點', query: '山梨縣南都留郡富士河口湖町船津4657' }
+                        ]
+                    },
+                    {
+                        period: '晚上',
+                        icon: 'sparkles',
+                        badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+                        title: '逛舞濱 IKSPIARI 購物中心・早點休息備戰迪士尼',
+                        desc: '晚上可搭乘迪士尼單軌電車至舞濱站旁的伊克斯皮兒莉（IKSPIARI）享用晚餐與逛迪士尼商店。'
+                    }
+                ],
+                hotel: {
+                    name: 'Sheraton Grande Tokyo Bay Hotel（東京灣喜來登大飯店）',
+                    address: '1-9 Maihama, Urayasu, Chiba 279-0031 日本',
+                    url: ''
+                },
+                meals: '應該只有訂早餐（不確定）',
+                mealType: 'uncertain',
+                remark: '提醒：今日起住宿方案「應該只有訂早餐（不確定）」，建議出發前或辦理入住時向櫃檯再次確認訂房明細。'
+            },
+            {
+                id: 'day9',
+                date: '1月24日（日）',
+                dayNum: 'DAY 9',
+                region: 'disney',
+                regionLabel: '東京迪士尼',
+                title: '東京迪士尼度假區・夢幻親子一日遊',
+                slots: [
+                    {
+                        period: '早上',
+                        icon: 'castle',
+                        badgeClass: 'bg-sky-50 text-sky-700 border-sky-200',
+                        title: '飯店早餐後搭乘迪士尼單軌電車入園',
+                        desc: '享用早餐後從飯店對面「海濱站（Bayside Station）」搭乘迪士尼度假區線單軌電車前往園區，入園後立即開啟 Tokyo Disney Resort 官方 App 抽取 DPA / PP 快速通關與表演。',
+                        spots: [
+                            { name: '東京迪士尼度假區', query: 'Tokyo Disney Resort' }
+                        ]
+                    },
+                    {
+                        period: '下午',
+                        icon: 'party-popper',
+                        badgeClass: 'bg-emerald-50 text-[#2E5A44] border-emerald-200',
+                        title: '全日暢玩園區設施與日間大遊行',
+                        desc: '盡情體驗親子遊樂設施、與迪士尼明星合影，並欣賞精彩的日間花車大遊行。'
+                    },
+                    {
+                        period: '晚上',
+                        icon: 'sparkles',
+                        badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+                        title: '夜間燈光煙火秀・返回喜來登休息',
+                        desc: '觀賞夢幻的夜間城堡燈光秀與煙火後，搭乘單軌電車輕鬆返回喜來登飯店整理戰利品。'
+                    }
+                ],
+                hotel: {
+                    name: 'Sheraton Grande Tokyo Bay Hotel（東京灣喜來登大飯店）',
+                    address: '1-9 Maihama, Urayasu, Chiba 279-0031 日本',
+                    url: ''
+                },
+                meals: '應該只有訂早餐（不確定）',
+                mealType: 'uncertain',
+                remark: '海濱靠風處體感溫度較低，晚間等待遊行與煙火時請備妥暖暖包與防風外套。'
+            },
+            {
+                id: 'day10',
+                date: '1月25日（一）',
+                dayNum: 'DAY 10',
+                region: 'disney',
+                regionLabel: '返程歸國',
+                title: '滿載回憶返台・東京成田飛往高雄',
+                slots: [
+                    {
+                        period: '早上',
+                        icon: 'bus',
+                        badgeClass: 'bg-sky-50 text-sky-700 border-sky-200',
+                        title: '飯店退房・搭車前往東京成田機場',
+                        desc: '早餐後整理行李退房，從飯店搭乘利木津巴士或預約專車前往東京成田機場（建議 10:30～11:00 前抵達機場辦理報到與免稅店最後採買）。',
+                        spots: [
+                            { name: '東京成田國際機場', query: 'Narita International Airport' }
+                        ]
+                    },
+                    {
+                        period: '下午',
+                        icon: 'plane-landing',
+                        badgeClass: 'bg-emerald-50 text-[#2E5A44] border-emerald-200',
+                        title: '13:20 東京成田起飛 → 16:50 抵達高雄機場',
+                        desc: '搭乘午後班機返回台灣，於 16:50 平安降落高雄小港國際機場並領取行李。',
+                        spots: [
+                            { name: '高雄國際機場', query: '高雄國際機場' }
+                        ]
+                    },
+                    {
+                        period: '晚上',
+                        icon: 'home',
+                        badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+                        title: '高雄機場叫車返回台南溫暖的家',
+                        desc: '於高雄機場預約專車 / 叫車直接返回台南，結束美好的 10 天 9 夜冬季日本親子之旅！'
+                    }
+                ],
+                hotel: null,
+                meals: '含早餐（視訂房方案）',
+                mealType: 'breakfast',
+                remark: '建議提前預約 1/25 17:15 左右從高雄小港機場返回台南的機場接送專車，帶小孩與大件雪具行李會更輕鬆。'
+            }
+        ];
+
+        const HOTELS_SUMMARY = [
+            {
+                dates: '1月16日（1晚）',
+                area: '宮城・仙台',
+                name: 'Onyado Nono Sendai（御宿野乃 仙台）',
+                address: '2 Chome-2-5 Honcho, Aoba Ward, Sendai, Miyagi 980-0014 日本',
+                meals: '含早餐（未訂晚餐）',
+                note: '21:30–23:00 供應免費宵夜拉麵（夜鳴そば）',
+                url: 'https://dormy-hotels.com/dormyinn/hotels/nono_sendai/'
+            },
+            {
+                dates: '1月17日 – 1月18日（2晚）',
+                area: '山形・藏王溫泉',
+                name: '藏王高見屋（Zao Onsen Takamiya）',
+                address: '山形縣山形市藏王溫泉942',
+                meals: '已訂早晚餐',
+                note: '百年歷史溫泉旅館，鄰近藏王溫泉滑雪場',
+                url: ''
+            },
+            {
+                dates: '1月19日 – 1月20日（2晚）',
+                area: '栃木・日光中禪寺湖',
+                name: '日光旅籠（Hatago Nagomi / 日光旅籠なごみ）',
+                address: '2478-24 Chugushi, Nikko, Tochigi 321-1661 日本',
+                meals: '已訂早晚餐（晚餐改 19:00）',
+                note: '緊急聯絡電話：+81-288-55-0753',
+                url: ''
+            },
+            {
+                dates: '1月21日 – 1月22日（2晚）',
+                area: '山梨・河口湖',
+                name: '富士河口湖 La Vista（La Vista Fujikawaguchiko）',
+                address: '2395 Kawaguchi, Fujikawaguchiko, Minamitsuru District, Yamanashi 401-0304 日本',
+                meals: '已訂早晚餐',
+                note: '富士山景觀溫泉度假飯店，享貸切溫泉風呂',
+                url: ''
+            },
+            {
+                dates: '1月23日 – 1月24日（2晚）',
+                area: '千葉・東京迪士尼度假區',
+                name: 'Sheraton Grande Tokyo Bay Hotel（東京灣喜來登大飯店）',
+                address: '1-9 Maihama, Urayasu, Chiba 279-0031 日本',
+                meals: '應該只有訂早餐（不確定）',
+                note: '位於迪士尼單軌電車「海濱站」正對面，建議再次確認早餐方案',
+                url: ''
+            }
+        ];
+
+        const PACKING_CATEGORIES = [
+            { id: 'docs', title: '1. 證件與自駕必備', icon: 'id-card', color: 'text-[#C85A32]' },
+            { id: 'snow', title: '2. 雪場與極寒保暖衣物', icon: 'snowflake', color: 'text-sky-700' },
+            { id: 'kids', title: '3. 親子與兒童專屬', icon: 'baby', color: 'text-[#2E5A44]' },
+            { id: 'tech', title: '4. 3C 電子與車用配件', icon: 'smartphone', color: 'text-[#2C3E50]' },
+            { id: 'meds', title: '5. 常備藥品與個人護理', icon: 'pill', color: 'text-rose-600' },
+            { id: 'bag', title: '6. 隨身與購物收納', icon: 'shopping-bag', color: 'text-amber-700' }
+        ];
+
+        const DEFAULT_PACKING_ITEMS = [
+            // 1. 證件與自駕必備
+            { id: 'p1', cat: 'docs', text: '全家人護照（確認效期 6 個月以上）', checked: false },
+            { id: 'p2', cat: 'docs', text: 'Visit Japan Web (VJW) 入境與海關 QR Code 截圖', checked: false },
+            { id: 'p3', cat: 'docs', text: '台灣駕照正本（駕駛人必帶）', checked: false },
+            { id: 'p4', cat: 'docs', text: '日文駕照譯本（監理站申請正本）', checked: false },
+            { id: 'p5', cat: 'docs', text: '海外高回饋實體信用卡（至少 2 張不同發卡組織）', checked: false },
+            { id: 'p6', cat: 'docs', text: '日幣現金（含小額紙鈔與硬幣供過路費/投幣機）', checked: false },
+            { id: 'p7', cat: 'docs', text: '海外旅平險＋不便險保單（含雪地自駕與醫療保障）', checked: false },
+            { id: 'p8', cat: 'docs', text: '機票、5間飯店、租車預約單紙本與電子檔備份', checked: false },
+            // 2. 雪場與極寒保暖衣物
+            { id: 'p9', cat: 'snow', text: '大人防水防風雪衣、雪褲（藏王滑雪用）', checked: false },
+            { id: 'p10', cat: 'snow', text: '發熱衣與發熱褲（建議準備 3～4 套替換）', checked: false },
+            { id: 'p11', cat: 'snow', text: '中層保暖刷毛衣 / 輕量羽絨衣（洋蔥式穿法）', checked: false },
+            { id: 'p12', cat: 'snow', text: '防水防滑雪靴（抓地力佳，防雪水滲入）', checked: false },
+            { id: 'p13', cat: 'snow', text: '厚羊毛襪 / 滑雪專用長襪（多雙替換）', checked: false },
+            { id: 'p14', cat: 'snow', text: '防水滑雪手套（內裡保暖）', checked: false },
+            { id: 'p15', cat: 'snow', text: '遮耳毛帽、保暖脖圍 / 防風面罩', checked: false },
+            { id: 'p16', cat: 'snow', text: '雪鏡 / 抗 UV 太陽眼鏡（防雪地反光刺眼）', checked: false },
+            // 3. 親子與兒童專屬
+            { id: 'p17', cat: 'kids', text: '小孩備用換洗衣物多套（防玩雪弄濕或流汗）', checked: false },
+            { id: 'p18', cat: 'kids', text: '兒童防滑雪靴 ＆ 兒童防水滑雪手套（建議帶 2 副備用）', checked: false },
+            { id: 'p19', cat: 'kids', text: '暖暖包（貼式貼背部/腳底 ＋ 手握式）', checked: false },
+            { id: 'p20', cat: 'kids', text: '高滋潤保濕乳液、護唇膏、凡士林（防乾冷龜裂）', checked: false },
+            { id: 'p21', cat: 'kids', text: '孩子安撫小物、繪本 / 貼紙書、車上小零食', checked: false },
+            // 4. 3C 電子與車用配件
+            { id: 'p22', cat: 'tech', text: '手機與快充充電器、充電線', checked: false },
+            { id: 'p23', cat: 'tech', text: '行動電源（重要：務必放隨身行李登機，不可託運）', checked: false },
+            { id: 'p24', cat: 'tech', text: '日本上網卡 / eSIM（開通測試）', checked: false },
+            { id: 'p25', cat: 'tech', text: '車用手機支架（自駕導航看 Google Maps 必備）', checked: false },
+            { id: 'p26', cat: 'tech', text: '車充頭（雙孔 USB / Type-C）與長充電線', checked: false },
+            { id: 'p27', cat: 'tech', text: '相機、備用電池（低溫耗電快）與記憶卡', checked: false },
+            // 5. 常備藥品與個人護理
+            { id: 'p28', cat: 'meds', text: '退燒止痛藥、兒童專用退燒藥水/塞劑', checked: false },
+            { id: 'p29', cat: 'meds', text: '感冒藥、過敏藥、腸胃藥、益生菌', checked: false },
+            { id: 'p30', cat: 'meds', text: '暈車藥（大人與兒童款，日光伊呂波山道與箱根山路必備）', checked: false },
+            { id: 'p31', cat: 'meds', text: 'OK 繃、外傷藥膏、滑雪後酸痛貼布', checked: false },
+            { id: 'p32', cat: 'meds', text: '隱形眼鏡 / 備用眼鏡、個人慣用盥洗保養品', checked: false },
+            // 6. 隨身與購物收納
+            { id: 'p33', cat: 'bag', text: '可折疊大型購物袋（裝伴手禮與迪士尼戰利品）', checked: false },
+            { id: 'p34', cat: 'bag', text: '衣物壓縮收納袋（厚重冬季衣物極度需要）', checked: false },
+            { id: 'p35', cat: 'bag', text: '保溫瓶（裝熱水隨身暖身）', checked: false },
+            { id: 'p36', cat: 'bag', text: '隨身濕紙巾、袖珍面紙、乾洗手', checked: false },
+            { id: 'p37', cat: 'bag', text: '輕便雙肩後背包（迪士尼全日排隊與解放雙手用）', checked: false }
+        ];
+
+        const DEFAULT_GLOBAL_NOTES = {
+            todo: `☐ 再次確認 1/23–1/24 東京灣喜來登訂房明細（是否僅含早餐）\n☐ 確認 1/19 日光租車訂單是否已加購「雪胎」與「兒童安全座椅」\n☐ 下載 Tokyo Disney Resort 官方 App 並綁定全家門票與信用卡\n☐ 預約 1/25 17:15 高雄小港機場返回台南之專車接送\n☐ 申請監理站「日文駕照譯本」`,
+            shopping: `・仙台：萩之月（萩の月）、毛豆泥大福、厚切牛舌真空包\n・藏王/山形：山形櫻桃果凍、樹冰限定餅乾\n・日光：日光甚五郎煎餅、湯波（豆皮）點心\n・河口湖：富士山吐司、桔梗信玄餅、富士山造型餅乾\n・東京迪士尼：達菲家族玩偶、限定爆米花桶、造型餅乾鐵盒`,
+            journal: `2027 冬季全家一起踏上雪國與富士山之旅！\n期待孩子第一次在藏王看到滿滿白雪與樹冰的表情，還有在河口湖早晨推開窗看見富士山的感動。`
+        };
+
+        // ==================== 2. 狀態管理與 LocalStorage ====================
+        let currentTab = 'timeline';
+        let currentDayFilter = 'all';
+        let dayNotes = {};
+        let packingList = [];
+        let globalNotes = { ...DEFAULT_GLOBAL_NOTES };
+
+        function loadState() {
+            try {
+                const savedDayNotes = localStorage.getItem(STORAGE_KEYS.DAY_NOTES);
+                if (savedDayNotes) dayNotes = JSON.parse(savedDayNotes);
+
+                const savedPacking = localStorage.getItem(STORAGE_KEYS.PACKING_LIST);
+                if (savedPacking) {
+                    packingList = JSON.parse(savedPacking);
+                } else {
+                    packingList = JSON.parse(JSON.stringify(DEFAULT_PACKING_ITEMS));
+                }
+
+                const savedGlobal = localStorage.getItem(STORAGE_KEYS.GLOBAL_NOTES);
+                if (savedGlobal) {
+                    globalNotes = { ...DEFAULT_GLOBAL_NOTES, ...JSON.parse(savedGlobal) };
+                }
+            } catch (e) {
+                console.error('讀取儲存資料失敗:', e);
+                packingList = JSON.parse(JSON.stringify(DEFAULT_PACKING_ITEMS));
+            }
+        }
+
+        function saveDayNotesToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.DAY_NOTES, JSON.stringify(dayNotes));
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        function savePackingToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.PACKING_LIST, JSON.stringify(packingList));
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        function saveGlobalNotes() {
+            globalNotes.todo = document.getElementById('note-todo').value;
+            globalNotes.shopping = document.getElementById('note-shopping').value;
+            globalNotes.journal = document.getElementById('note-journal').value;
+            try {
+                localStorage.setItem(STORAGE_KEYS.GLOBAL_NOTES, JSON.stringify(globalNotes));
+                const statusEl = document.getElementById('notes-save-status');
+                if (statusEl) {
+                    statusEl.innerHTML = '<i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> 已即時儲存';
+                    lucide.createIcons();
+                }
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        // ==================== 3. UI 渲染函式 ====================
+        function renderTimeline() {
+            const container = document.getElementById('timeline-cards-container');
+            const filteredDays = currentDayFilter === 'all'
+                ? ITINERARY_DAYS
+                : ITINERARY_DAYS.filter(d => d.region === currentDayFilter);
+
+            container.innerHTML = filteredDays.map(day => {
+                // 餐食徽章樣式
+                let mealBadgeHtml = '';
+                if (day.mealType === 'both') {
+                    mealBadgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#2E5A44]/10 text-[#2E5A44]"><i data-lucide="utensils" class="w-3.5 h-3.5"></i> ${day.meals}</span>`;
+                } else if (day.mealType === 'uncertain') {
+                    mealBadgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-100 text-amber-800"><i data-lucide="help-circle" class="w-3.5 h-3.5"></i> ${day.meals}</span>`;
+                } else {
+                    mealBadgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-stone-100 text-stone-700"><i data-lucide="coffee" class="w-3.5 h-3.5"></i> ${day.meals}</span>`;
+                }
+
+                // 時間軸早午晚節點
+                const slotsHtml = day.slots.map((slot, idx) => {
+                    const isLast = idx === day.slots.length - 1;
+                    const spotsButtons = slot.spots && slot.spots.length > 0
+                        ? `<div class="flex flex-wrap gap-2 mt-2.5 no-print">
+                            ${slot.spots.map(spot => `
+                                <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(spot.query)}" target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-[#FAF8F5] hover:bg-[#2C3E50] text-[#2C3E50] hover:text-white border border-stone-200 transition">
+                                    <i data-lucide="map-pin" class="w-3 h-3 text-[#C85A32]"></i>
+                                    ${spot.name} 導航
+                                </a>
+                            `).join('')}
+                           </div>`
+                        : '';
+
+                    return `
+                        <div class="relative pl-7 sm:pl-8 ${isLast ? '' : 'pb-6'}">
+                            ${isLast ? '' : '<div class="absolute left-[11px] top-6 bottom-0 w-[2px] bg-stone-200/80"></div>'}
+                            <div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-white border-2 border-[#C85A32] flex items-center justify-center shadow-2xs">
+                                <span class="w-2 h-2 rounded-full bg-[#C85A32]"></span>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2 mb-1">
+                                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-bold border ${slot.badgeClass}">
+                                    <i data-lucide="${slot.icon}" class="w-3 h-3"></i>
+                                    ${slot.period}
+                                </span>
+                                <h4 class="font-bold text-base text-[#2C3E50]">${slot.title}</h4>
+                            </div>
+                            <p class="text-sm text-stone-600 leading-relaxed">${slot.desc}</p>
+                            ${spotsButtons}
+                        </div>
+                    `;
+                }).join('');
+
+                // 住宿區塊
+                const hotelHtml = day.hotel ? `
+                    <div class="mt-5 p-4 rounded-xl bg-[#FAF8F5] border border-stone-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-1.5 text-xs font-bold text-[#2E5A44]">
+                                <i data-lucide="bed-double" class="w-3.5 h-3.5"></i>
+                                當日住宿
+                            </div>
+                            <div class="font-bold text-sm sm:text-base text-[#2C3E50]">${day.hotel.name}</div>
+                            <div class="text-xs text-stone-500 flex items-center gap-1">
+                                <i data-lucide="map-pin" class="w-3 h-3 shrink-0"></i>
+                                <span>${day.hotel.address}</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 shrink-0 no-print">
+                            <button onclick="copyText('${day.hotel.address.replace(/'/g, "\\'")}', '已複製飯店地址')"
+                                    class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-white hover:bg-stone-100 text-[#2C3E50] border border-stone-200 transition">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                複製地址
+                            </button>
+                            ${day.hotel.url ? `
+                                <a href="${day.hotel.url}" target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-white hover:bg-stone-100 text-[#2E5A44] border border-stone-200 transition">
+                                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                    官網
+                                </a>
+                            ` : ''}
+                            <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(day.hotel.name + ' ' + day.hotel.address)}" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#2C3E50] hover:bg-[#1e2b37] text-white shadow-2xs transition">
+                                <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+                                Google Maps 導航
+                            </a>
+                        </div>
+                    </div>
+                ` : '';
+
+                const savedNote = dayNotes[day.id] || '';
+
+                return `
+                    <article class="bg-white rounded-2xl border border-stone-200/90 shadow-2xs overflow-hidden print-card">
+                        <!-- 卡片標頭 -->
+                        <div class="px-5 py-4 sm:px-6 bg-gradient-to-r from-[#2C3E50]/[0.03] to-transparent border-b border-stone-100 flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2.5">
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#2C3E50] text-white tracking-wider">${day.dayNum}</span>
+                                <span class="font-serif text-lg sm:text-xl font-bold text-[#2C3E50]">${day.date}</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#C85A32]/10 text-[#C85A32]">${day.regionLabel}</span>
+                            </div>
+                            <div>${mealBadgeHtml}</div>
+                        </div>
+
+                        <!-- 卡片內容 -->
+                        <div class="p-5 sm:p-6">
+                            <h3 class="font-serif text-lg sm:text-xl font-bold text-[#2C3E50] mb-5 pb-3 border-b border-dashed border-stone-200">
+                                ${day.title}
+                            </h3>
+
+                            <!-- 早午晚時間軸 -->
+                            <div class="mt-2">
+                                ${slotsHtml}
+                            </div>
+
+                            <!-- 住宿資訊 -->
+                            ${hotelHtml}
+
+                            <!-- Remark 備註提示 -->
+                            <div class="mt-4 p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/70 flex items-start gap-2.5 text-xs sm:text-sm text-stone-700">
+                                <i data-lucide="info" class="w-4 h-4 text-[#C85A32] shrink-0 mt-0.5"></i>
+                                <div><span class="font-bold text-[#2C3E50]">備註提醒：</span>${day.remark}</div>
+                            </div>
+
+                            <!-- 當日隨筆 / 花費備忘即時編輯欄位 -->
+                            <div class="mt-4 pt-4 border-t border-stone-100">
+                                <label for="note-${day.id}" class="flex items-center justify-between text-xs font-semibold text-stone-500 mb-1.5">
+                                    <span class="flex items-center gap-1.5">
+                                        <i data-lucide="pen-line" class="w-3.5 h-3.5 text-[#2E5A44]"></i>
+                                        當日隨筆 / 票券花費備忘（自動儲存）
+                                    </span>
+                                    <span id="saved-hint-${day.id}" class="text-[11px] text-[#2E5A44] opacity-0 transition-opacity">已儲存 ✓</span>
+                                </label>
+                                <input type="text" id="note-${day.id}" value="${savedNote.replace(/"/g, '&quot;')}"
+                                       oninput="updateDayNote('${day.id}', this.value)"
+                                       placeholder="點擊輸入當日心情小記、花費金額、停車費或美食紀錄..."
+                                       class="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-[#FAF8F5] border border-stone-200/80 text-[#2C3E50] focus:outline-none focus:border-[#2E5A44] focus:bg-white transition">
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function renderHotelsSummary() {
+            const container = document.getElementById('hotels-grid-container');
+            container.innerHTML = HOTELS_SUMMARY.map((hotel, idx) => `
+                <div class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-2xs flex flex-col justify-between gap-4 print-card">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#2C3E50] text-white">${hotel.dates}</span>
+                            <span class="text-xs font-semibold text-[#C85A32]">${hotel.area}</span>
+                        </div>
+                        <h3 class="font-serif text-lg font-bold text-[#2C3E50] mb-1.5">${hotel.name}</h3>
+                        <p class="text-xs sm:text-sm text-stone-600 flex items-start gap-1.5 mb-3">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-[#C85A32] shrink-0 mt-0.5"></i>
+                            <span>${hotel.address}</span>
+                        </p>
+                        <div class="space-y-1.5 text-xs">
+                            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#2E5A44]/10 text-[#2E5A44] font-semibold">
+                                <i data-lucide="utensils" class="w-3.5 h-3.5"></i>
+                                ${hotel.meals}
+                            </div>
+                            <div class="text-stone-500 pt-1">${hotel.note}</div>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-3 border-t border-stone-100 no-print">
+                        <button onclick="copyText('${hotel.address.replace(/'/g, "\\'")}', '已複製 ${hotel.name} 地址')"
+                                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-[#FAF8F5] hover:bg-stone-200/70 text-[#2C3E50] border border-stone-200 transition">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            複製地址
+                        </button>
+                        ${hotel.url ? `
+                            <a href="${hotel.url}" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-[#FAF8F5] hover:bg-stone-200/70 text-[#2E5A44] border border-stone-200 transition">
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                官方網站
+                            </a>
+                        ` : ''}
+                        <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(hotel.name + ' ' + hotel.address)}" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#2E5A44] hover:bg-[#234735] text-white transition ml-auto">
+                            <i data-lucide="map" class="w-3.5 h-3.5"></i>
+                            開啟 Google Maps
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function renderPackingList() {
+            const container = document.getElementById('packing-categories-container');
+
+            // 計算總進度
+            const total = packingList.length;
+            const checkedCount = packingList.filter(i => i.checked).length;
+            const percent = total === 0 ? 0 : Math.round((checkedCount / total) * 100);
+
+            document.getElementById('packing-count-text').textContent = `${checkedCount} / ${total} 項已完成`;
+            document.getElementById('packing-percent-text').textContent = `${percent}%`;
+            document.getElementById('packing-progress-bar').style.width = `${percent}%`;
+            document.getElementById('packing-progress-pill').textContent = `${percent}%`;
+
+            container.innerHTML = PACKING_CATEGORIES.map(cat => {
+                const items = packingList.filter(item => item.cat === cat.id);
+                const catChecked = items.filter(i => i.checked).length;
+
+                const itemsHtml = items.map(item => `
+                    <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl hover:bg-[#FAF8F5] transition group">
+                        <label class="flex items-start gap-3 cursor-pointer flex-1 select-none">
+                            <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="togglePackingItem('${item.id}')"
+                                   class="mt-0.5 w-4 h-4 rounded border-stone-300 text-[#2E5A44] focus:ring-[#2E5A44] cursor-pointer">
+                            <span class="text-sm leading-snug transition ${item.checked ? 'line-through text-stone-400' : 'text-[#2C3E50] font-medium'}">
+                                ${item.text}
+                            </span>
+                        </label>
+                        ${item.custom ? `
+                            <button onclick="deletePackingItem('${item.id}')" class="text-stone-300 hover:text-rose-500 p-1 transition no-print" title="刪除此自訂項目">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                        ` : ''}
+                    </div>
+                `).join('');
+
+                return `
+                    <div class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-2xs print-card">
+                        <div class="flex items-center justify-between pb-3 mb-3 border-b border-stone-100">
+                            <div class="flex items-center gap-2 font-serif font-bold text-base text-[#2C3E50]">
+                                <i data-lucide="${cat.icon}" class="w-4 h-4 ${cat.color}"></i>
+                                <span>${cat.title}</span>
+                            </div>
+                            <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">
+                                ${catChecked}/${items.length}
+                            </span>
+                        </div>
+                        <div class="space-y-1">
+                            ${itemsHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function renderGlobalNotes() {
+            document.getElementById('note-todo').value = globalNotes.todo || '';
+            document.getElementById('note-shopping').value = globalNotes.shopping || '';
+            document.getElementById('note-journal').value = globalNotes.journal || '';
+        }
+
+        // ==================== 4. 互動操作函式 ====================
+        function switchTab(tabName) {
+            currentTab = tabName;
+            document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(`section-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.classList.remove('bg-[#2C3E50]', 'text-white', 'shadow-xs', 'font-semibold');
+                btn.classList.add('bg-stone-100/80', 'text-stone-600', 'font-medium');
+            });
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.classList.remove('bg-stone-100/80', 'text-stone-600', 'font-medium');
+            activeBtn.classList.add('bg-[#2C3E50]', 'text-white', 'shadow-xs', 'font-semibold');
+        }
+
+        function filterDays(region) {
+            currentDayFilter = region;
+            document.querySelectorAll('.filter-pill').forEach(pill => {
+                if (pill.dataset.filter === region) {
+                    pill.classList.remove('bg-stone-100', 'text-stone-600', 'font-medium');
+                    pill.classList.add('bg-[#C85A32]', 'text-white', 'shadow-2xs', 'font-semibold');
+                } else {
+                    pill.classList.remove('bg-[#C85A32]', 'text-white', 'shadow-2xs', 'font-semibold');
+                    pill.classList.add('bg-stone-100', 'text-stone-600', 'font-medium');
+                }
+            });
+            renderTimeline();
+        }
+
+        function updateDayNote(dayId, value) {
+            dayNotes[dayId] = value;
+            saveDayNotesToStorage();
+            const hint = document.getElementById(`saved-hint-${dayId}`);
+            if (hint) {
+                hint.style.opacity = '1';
+                clearTimeout(hint._timer);
+                hint._timer = setTimeout(() => {
+                    hint.style.opacity = '0';
+                }, 1500);
+            }
+        }
+
+        function togglePackingItem(itemId) {
+            const item = packingList.find(i => i.id === itemId);
+            if (item) {
+                item.checked = !item.checked;
+                savePackingToStorage();
+                renderPackingList();
+            }
+        }
+
+        function handleAddPackingItem(e) {
+            e.preventDefault();
+            const catEl = document.getElementById('new-item-category');
+            const nameEl = document.getElementById('new-item-name');
+            const text = nameEl.value.trim();
+            if (!text) return;
+
+            packingList.push({
+                id: 'custom_' + Date.now(),
+                cat: catEl.value,
+                text: text,
+                checked: false,
+                custom: true
+            });
+            nameEl.value = '';
+            savePackingToStorage();
+            renderPackingList();
+            showToast(`已新增行李項目：「${text}」`);
+        }
+
+        function deletePackingItem(itemId) {
+            packingList = packingList.filter(i => i.id !== itemId);
+            savePackingToStorage();
+            renderPackingList();
+            showToast('已刪除自訂行李項目');
+        }
+
+        // 複製文字到剪貼簿 (相容 iFrame 環境)
+        function copyText(text, successMsg = '已複製到剪貼簿') {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.style.position = 'fixed';
+            tempInput.style.left = '-9999px';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg + '：' + text);
+            } catch (err) {
+                showToast('複製失敗，請手動選取文字複製');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Toast 提示訊息
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'bg-[#2C3E50] text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 border border-white/10 transform transition-all duration-300 translate-y-2 opacity-0';
+            toast.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4 text-[#C85A32] shrink-0"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 2600);
+        }
+
+        // 列印隨身手冊
+        function printBooklet() {
+            const prevFilter = currentDayFilter;
+            if (currentTab === 'timeline' && currentDayFilter !== 'all') {
+                filterDays('all');
+            }
+            setTimeout(() => {
+                window.print();
+                if (prevFilter !== 'all') {
+                    filterDays(prevFilter);
+                }
+            }, 150);
+        }
+
+        // 自訂確認重置視窗
+        function confirmResetState() {
+            const modal = document.getElementById('confirm-modal');
+            document.getElementById('confirm-title').textContent = '重置行李勾選與筆記狀態';
+            document.getElementById('confirm-message').textContent = '確定要清除所有行李清單勾選狀態與自訂編輯紀錄，還原為初始預設狀態嗎？';
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            document.getElementById('confirm-cancel').onclick = () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            };
+
+            document.getElementById('confirm-ok').onclick = () => {
+                localStorage.removeItem(STORAGE_KEYS.DAY_NOTES);
+                localStorage.removeItem(STORAGE_KEYS.PACKING_LIST);
+                localStorage.removeItem(STORAGE_KEYS.GLOBAL_NOTES);
+                dayNotes = {};
+                packingList = JSON.parse(JSON.stringify(DEFAULT_PACKING_ITEMS));
+                globalNotes = { ...DEFAULT_GLOBAL_NOTES };
+                renderTimeline();
+                renderPackingList();
+                renderGlobalNotes();
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                showToast('已重置所有勾選狀態與預設筆記');
+            };
+        }
+
+        // 初始化應用程式
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            renderTimeline();
+            renderHotelsSummary();
+            renderPackingList();
+            renderGlobalNotes();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
